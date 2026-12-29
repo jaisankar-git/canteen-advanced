@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CampusBites Canteen</title>
+  <link rel="stylesheet" href="shared/styles.css">
+  <script src="shared/components.js" defer></script>
+</head>
+<body>
+  <div id="cb-header"></div>
+  <main>
+    <div data-view="home">
+      <section class="hero">
+        <div class="wrap">
+          <h1>Hungry between classes?</h1>
+          <p>Order from the canteen and skip the queue.</p>
+          <div class="toggle" role="group" aria-label="Order type">
+            <button data-action="mode" data-mode="pickup">Pickup</button>
+            <button data-action="mode" data-mode="delivery">Delivery</button>
+          </div>
+          <input class="search" id="cb-search" type="search" placeholder="Search dosa, biryani, chai" aria-label="Search the menu">
+        </div>
+      </section>
+      <div class="wrap">
+        <div class="pills" id="cb-pills" role="group" aria-label="Food categories"></div>
+        <div class="grid" id="cb-grid"></div>
+        <p id="cb-empty" hidden>No dishes match. Try another word or choose All.</p>
+      </div>
+      <div class="bar" id="cb-bar" hidden>
+        <div class="wrap">
+          <strong id="cb-bar-text" aria-live="polite"></strong>
+          <div class="actions">
+            <button class="btn ghost" data-action="open-cart">View cart</button>
+            <button class="btn" data-action="buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap" data-view="cart" hidden>
+      <h1>Your cart</h1>
+      <div class="panel" id="cb-empty-cart" hidden>
+        <p>Your cart is empty.</p>
+        <a href="#home">Browse the menu</a>
+      </div>
+      <div class="cart-layout" id="cb-cart-layout">
+        <section class="panel" id="cb-lines" aria-label="Items in your cart"></section>
+        <aside class="panel" aria-label="Order summary">
+          <div class="toggle outlined" role="group" aria-label="Order type">
+            <button data-action="mode" data-mode="pickup">Pickup</button>
+            <button data-action="mode" data-mode="delivery">Delivery</button>
+          </div>
+          <label for="cb-notes">Order notes</label>
+          <textarea id="cb-notes" rows="3" maxlength="200" placeholder="Less spicy, no onion"></textarea>
+          <div id="cb-totals" aria-live="polite"></div>
+          <button class="btn wide" data-action="generate">Buy Now / Generate Bill</button>
+        </aside>
+      </div>
+    </div>
+
+    <div class="wrap" data-view="bill" hidden>
+      <div class="panel receipt" id="cb-no-bill" hidden>
+        <p>No bill yet. Add items and choose Generate Bill.</p>
+        <a href="#home">Browse the menu</a>
+      </div>
+      <article class="panel receipt" id="cb-bill" hidden></article>
+      <div class="actions receipt no-print" id="cb-bill-actions" hidden>
+        <button class="btn" data-action="print">Print Bill</button>
+        <button class="btn ghost" data-action="new-order">New Order</button>
+      </div>
+    </div>
+  </main>
+  <div id="cb-footer"></div>
+</body>
+</html>
+
+
